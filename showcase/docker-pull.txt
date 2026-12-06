@@ -1,0 +1,4 @@
+0.2.0: Pulling from spicyhoney/bike-demand
+Digest: sha256:64f7b5d370d0585aa69865668888b169cadbea749e8fe65a7840c6cc561058f7
+Status: Image is up to date for spicyhoney/bike-demand:0.2.0
+docker.io/spicyhoney/bike-demand:0.2.0

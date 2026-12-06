@@ -1,0 +1,139 @@
+{
+  "start_date": "2025-04-01",
+  "end_date": "2025-04-20",
+  "days": 12,
+  "total_rentals": 17401,
+  "average_rentals": 1450.0833333333333,
+  "groups": [
+    {
+      "weather_code": 1,
+      "working_day": true,
+      "days": 2,
+      "total_rentals": 4401,
+      "average_rentals": 2200.5
+    },
+    {
+      "weather_code": 1,
+      "working_day": false,
+      "days": 2,
+      "total_rentals": 3920,
+      "average_rentals": 1960.0
+    },
+    {
+      "weather_code": 2,
+      "working_day": true,
+      "days": 2,
+      "total_rentals": 3400,
+      "average_rentals": 1700.0
+    },
+    {
+      "weather_code": 2,
+      "working_day": false,
+      "days": 2,
+      "total_rentals": 2520,
+      "average_rentals": 1260.0
+    },
+    {
+      "weather_code": 3,
+      "working_day": true,
+      "days": 2,
+      "total_rentals": 1650,
+      "average_rentals": 825.0
+    },
+    {
+      "weather_code": 3,
+      "working_day": false,
+      "days": 2,
+      "total_rentals": 1510,
+      "average_rentals": 755.0
+    },
+    {
+      "weather_code": 4,
+      "working_day": true,
+      "days": 0,
+      "total_rentals": null,
+      "average_rentals": null
+    },
+    {
+      "weather_code": 4,
+      "working_day": false,
+      "days": 0,
+      "total_rentals": null,
+      "average_rentals": null
+    }
+  ],
+  "records": [
+    {
+      "date": "2025-04-01",
+      "working_day": true,
+      "weather_code": 1,
+      "rentals": 2101
+    },
+    {
+      "date": "2025-04-02",
+      "working_day": true,
+      "weather_code": 1,
+      "rentals": 2300
+    },
+    {
+      "date": "2025-04-03",
+      "working_day": true,
+      "weather_code": 2,
+      "rentals": 1750
+    },
+    {
+      "date": "2025-04-04",
+      "working_day": true,
+      "weather_code": 2,
+      "rentals": 1650
+    },
+    {
+      "date": "2025-04-05",
+      "working_day": false,
+      "weather_code": 1,
+      "rentals": 1880
+    },
+    {
+      "date": "2025-04-06",
+      "working_day": false,
+      "weather_code": 2,
+      "rentals": 1310
+    },
+    {
+      "date": "2025-04-07",
+      "working_day": true,
+      "weather_code": 3,
+      "rentals": 900
+    },
+    {
+      "date": "2025-04-08",
+      "working_day": true,
+      "weather_code": 3,
+      "rentals": 750
+    },
+    {
+      "date": "2025-04-12",
+      "working_day": false,
+      "weather_code": 1,
+      "rentals": 2040
+    },
+    {
+      "date": "2025-04-13",
+      "working_day": false,
+      "weather_code": 3,
+      "rentals": 800
+    },
+    {
+      "date": "2025-04-19",
+      "working_day": false,
+      "weather_code": 2,
+      "rentals": 1210
+    },
+    {
+      "date": "2025-04-20",
+      "working_day": false,
+      "weather_code": 3,
+      "rentals": 710
+    }
+  ]
+}

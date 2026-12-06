@@ -1,0 +1,13 @@
+Source commit e303cf2ff8196c9382ea09fc5a80f962f451b3a3
+Frontend Git tag v1.0.0
+Python 3.12.3
+Docker Engine 29.10.1 linux/amd64
+Docker Compose version v5.8.1
+spicyhoney/bike-demand@sha256:64f7b5d370d0585aa69865668888b169cadbea749e8fe65a7840c6cc561058f7
+Python 3.12.16
+a957d60ccae909533327accae6a3adfc643570fb96f399ed9e9562cfb70a2eef  data/demo.csv
+Match: local-1.json and local-2.json
+Match: local-1.json and docker.json
+99b81fb11cdb62204546f29e63c463c02cc9aed66cbe0e576e37c736ed7658cd  local-1.json
+99b81fb11cdb62204546f29e63c463c02cc9aed66cbe0e576e37c736ed7658cd  local-2.json
+99b81fb11cdb62204546f29e63c463c02cc9aed66cbe0e576e37c736ed7658cd  docker.json
