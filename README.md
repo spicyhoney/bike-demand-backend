@@ -1,0 +1,62 @@
+# Bike Demand
+
+An operations team at a bike-share system needs a rough baseline for staffing and fleet availability. This package compares observed daily rentals by weather and working-day status so the team can see which conditions correspond to higher demand and how many days support each estimate.
+
+## Data and behavior
+
+The demonstration uses Hadi Fanaee-T's [Bike Sharing dataset](https://doi.org/10.24432/C5W894), UCI Machine Learning Repository (2013), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Download [the original archive](https://archive.ics.uci.edu/static/public/275/bike%2Bsharing%2Bdataset.zip) and extract `day.csv`. It records daily, system-wide Capital Bikeshare rentals in Washington, DC, during 2011–2012. Keep the downloaded file in `../datasets/day.csv` beside the two repos. The small versioned files in `data/` are synthetic.
+
+| Column | Accepted values |
+| --- | --- |
+| `dteday` | A valid date in YYYY-MM-DD format. One row per date. |
+| `workingday` | `1` for a working day and `0` for a weekend or holiday. |
+| `weathersit` | `1` clear or partly cloudy, `2` mist or cloudy, `3` light rain or snow, `4` more severe conditions. |
+| `cnt` | Non-negative integer, up to nine digits. Zero is valid. |
+
+The processor sorts records by date, then groups by weather code and working-day status. It returns exact daily records, number of observed days, total rentals, and mean daily rentals. Groups with zero observed days have a null total and mean. Invalid input raises a `ValueError`; the API returns HTTP 422 with its message. The HTTP upload limit is 2 MiB.
+
+## Local package and tests
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install ".[test]"
+python -c "import sys; print(sys.executable)"
+bike-demand --input data/demo.csv
+python -m pytest
+```
+
+Run from this directory using a Python 3.12 shell, such as Ubuntu on Windows. `setup.cfg` declares the package's dependencies and installs the `bike-demand` command. The suite tests the processor, CLI and API and requires 60% coverage. The GitHub Actions workflow uses the same tests for pushes and PRs.
+
+## Compose and Swagger
+
+Keep this repo and the frontend checkout side by side. Start Docker Desktop, then run from this directory.
+
+```sh
+docker compose up --build
+docker compose ps
+```
+
+Open [Streamlit](http://127.0.0.1:8501) and upload `day.csv` or `data/demo.csv`; then upload `data/invalid.csv` to see the validation error. Open [FastAPI /docs](http://127.0.0.1:8000/docs), expand `POST /predict`, choose **Try it out**, select the same file and click **Execute**. [GET /health](http://127.0.0.1:8000/health) checks readiness. To run the API independently in the active venv, use `uvicorn bike_demand.api:app --port 8000`.
+
+The frontend makes a multipart HTTP request to `http://backend:8000/predict` using the Compose service name. FastAPI calls `src/bike_demand/process.py`, which the CLI also uses. The page displays the API's JSON.
+
+## Compare local and Docker outputs
+
+```bash
+mkdir -p ../evidence
+bike-demand --input ../datasets/day.csv > ../evidence/local-1.json
+bike-demand --input ../datasets/day.csv > ../evidence/local-2.json
+docker run --rm -v "$(realpath ../datasets):/data:ro" bike-demand:dev \
+  --input /data/day.csv > ../evidence/docker.json
+python scripts/compare_outputs.py ../evidence/local-1.json ../evidence/local-2.json
+python scripts/compare_outputs.py ../evidence/local-1.json ../evidence/docker.json
+```
+
+Agreement is exact for field names, types, dates, counts, nulls and list order. Derived averages only use an absolute or relative tolerance of `1e-9` against the first output. For the assessed comparison, pull the team's Docker Hub release and use its tag in place of `bike-demand:dev`.
+
+## Release and assessment evidence
+
+After the team's reviewed changes land, tag the frontend release (for example `v1.0.0`) and use its public Git URL with `#v1.0.0` as `FRONTEND_CONTEXT`. `.env.example` shows the settings for the local Compose startup. Configure `DOCKERHUB_USERNAME` as a GitHub Actions repository variable and `DOCKERHUB_TOKEN` as a secret. Pushing a backend tag that matches the package version, such as `v0.2.0`, runs tests and pushes the corresponding Docker Hub image on success.
+
+Record the actual team members, public repo links, tested commit, CI run, tagged release, Docker Hub tag, comparison captures, and personal PR and review links here before the showcase. The [final presentation checklist](https://github.com/drweihungpan-lab/3R-teaching/blob/main/materials/assessment/final-presentation.md) lists each required item.

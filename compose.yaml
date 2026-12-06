@@ -1,0 +1,30 @@
+name: bike-demand-final
+
+services:
+  backend:
+    image: bike-demand:dev
+    build: .
+    entrypoint: ["uvicorn", "bike_demand.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 12
+
+  frontend:
+    image: bike-demand-frontend:dev
+    build: "${FRONTEND_CONTEXT:-../frontend}"
+    environment:
+      BACKEND_URL: http://backend:8000
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-8501}:8501"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 12
