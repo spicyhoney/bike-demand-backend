@@ -15,7 +15,7 @@ services:
 
   frontend:
     image: bike-demand-frontend:dev
-    build: "${FRONTEND_CONTEXT:-../frontend}"
+    build: "${FRONTEND_CONTEXT:-https://github.com/spicyhoney/bike-demand-frontend.git#v1.0.0}"
     environment:
       BACKEND_URL: http://backend:8000
     ports:

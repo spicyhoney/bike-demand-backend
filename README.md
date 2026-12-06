@@ -39,7 +39,7 @@ Run from this directory using a Python 3.12 shell, such as Ubuntu on Windows. `s
 
 ## Compose and Swagger
 
-Keep this repo and the frontend checkout side by side. Start Docker Desktop, then run from this directory.
+Start Docker Desktop, then run from this directory. Compose fetches the [frontend at v1.0.0](https://github.com/spicyhoney/bike-demand-frontend/tree/v1.0.0) from GitHub. To develop against a sibling frontend checkout, set `FRONTEND_CONTEXT=../frontend` in your local `.env`.
 
 ```sh
 docker compose up --build
@@ -54,18 +54,23 @@ The frontend makes a multipart HTTP request to `http://backend:8000/predict` usi
 
 ```bash
 mkdir -p ../evidence
-bike-demand --input ../datasets/day.csv > ../evidence/local-1.json
-bike-demand --input ../datasets/day.csv > ../evidence/local-2.json
-docker run --rm -v "$(realpath ../datasets):/data:ro" bike-demand:dev \
-  --input /data/day.csv > ../evidence/docker.json
+bike-demand --input data/demo.csv > ../evidence/local-1.json
+bike-demand --input data/demo.csv > ../evidence/local-2.json
+docker pull spicyhoney/bike-demand:0.2.0
+docker run --rm -v "$(realpath data):/data:ro" spicyhoney/bike-demand:0.2.0 \
+  --input /data/demo.csv > ../evidence/docker.json
 python scripts/compare_outputs.py ../evidence/local-1.json ../evidence/local-2.json
 python scripts/compare_outputs.py ../evidence/local-1.json ../evidence/docker.json
 ```
 
-Agreement is exact for field names, types, dates, counts, nulls and list order. Derived averages only use an absolute or relative tolerance of `1e-9` against the first output. For the assessed comparison, pull the team's Docker Hub release and use its tag in place of `bike-demand:dev`.
+Agreement is exact for field names, types, dates, counts, nulls and list order. Derived averages use an absolute or relative tolerance of `1e-9` against the first output. The committed demo fixture is synthetic. For a local comparison with the UCI data, use `../datasets/day.csv` and mount its directory in place of `data/`.
 
 ## Release and assessment evidence
 
-After the team's reviewed changes land, tag the frontend release (for example `v1.0.0`) and use its public Git URL with `#v1.0.0` as `FRONTEND_CONTEXT`. `.env.example` shows the settings for the local Compose startup. Configure `DOCKERHUB_USERNAME` as a GitHub Actions repository variable and `DOCKERHUB_TOKEN` as a secret. Pushing a backend tag that matches the package version, such as `v0.2.0`, runs tests and pushes the corresponding Docker Hub image on success.
+- [Frontend release v1.0.0](https://github.com/spicyhoney/bike-demand-frontend/releases/tag/v1.0.0)
+- [Backend release v0.2.0](https://github.com/spicyhoney/bike-demand-backend/releases/tag/v0.2.0)
+- [Backend source at v0.2.0](https://github.com/spicyhoney/bike-demand-backend/tree/v0.2.0)
+- [GitHub Actions runs](https://github.com/spicyhoney/bike-demand-backend/actions/workflows/github_actions.yml)
+- [Docker Hub image tags](https://hub.docker.com/r/spicyhoney/bike-demand/tags)
 
-Record the actual team members, public repo links, tested commit, CI run, tagged release, Docker Hub tag, comparison captures, and personal PR and review links here before the showcase. The [final presentation checklist](https://github.com/drweihungpan-lab/3R-teaching/blob/main/materials/assessment/final-presentation.md) lists each required item.
+The tagged CI job uses the repository secret `DOCKERHUB_TOKEN` to push the image. If the Docker Hub account differs from the GitHub repository owner, set the repository variable `DOCKERHUB_USERNAME` as well. Use the release's exact Git commit and the matching image when capturing comparison evidence. See the [final presentation checklist](https://github.com/drweihungpan-lab/3R-teaching/blob/main/materials/assessment/final-presentation.md).
