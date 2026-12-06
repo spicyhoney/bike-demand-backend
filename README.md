@@ -2,6 +2,15 @@
 
 An operations team at a bike-share system needs a rough baseline for staffing and fleet availability. This package compares observed daily rentals by weather and working-day status so the team can see which conditions correspond to higher demand and how many days support each estimate.
 
+## Team
+
+| Member | GitHub | Personally authored PR | Teammate review |
+| --- | --- | --- | --- |
+| 蔡維哲 | [spicyhoney](https://github.com/spicyhoney) | Pending | Pending |
+| 辜振凱 | [kevinku-2000](https://github.com/kevinku-2000) | Pending | Pending |
+
+Each student adds the links to their own substantive pull request and the review they wrote on their teammate's pull request. Each student also writes their section in [REFLECTION.md](REFLECTION.md).
+
 ## Data and behavior
 
 The demonstration uses Hadi Fanaee-T's [Bike Sharing dataset](https://doi.org/10.24432/C5W894), UCI Machine Learning Repository (2013), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Download [the original archive](https://archive.ics.uci.edu/static/public/275/bike%2Bsharing%2Bdataset.zip) and extract `day.csv`. It records daily, system-wide Capital Bikeshare rentals in Washington, DC, during 2011–2012. Keep the downloaded file in `../datasets/day.csv` beside the two repos. The small versioned files in `data/` are synthetic.
