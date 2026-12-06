@@ -1,9 +1,10 @@
+GitHub Actions run https://github.com/spicyhoney/bike-demand-backend/actions/runs/47638485267/attempts/2
 Source commit e303cf2ff8196c9382ea09fc5a80f962f451b3a3
 Frontend Git tag v1.0.0
 Python 3.12.3
 Docker Engine 29.10.1 linux/amd64
 Docker Compose version v5.8.1
-spicyhoney/bike-demand@sha256:64f7b5d370d0585aa69865668888b169cadbea749e8fe65a7840c6cc561058f7
+spicyhoney/bike-demand@sha256:26d090362dffacdcf98d219f7eee496600245d61a5a56f89b016a643b904e8af
 Python 3.12.16
 a957d60ccae909533327accae6a3adfc643570fb96f399ed9e9562cfb70a2eef  data/demo.csv
 Match: local-1.json and local-2.json

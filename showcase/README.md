@@ -13,4 +13,4 @@ python scripts/compare_outputs.py local-1.json local-2.json
 python scripts/compare_outputs.py local-1.json docker.json
 ```
 
-The [tagged GitHub Actions run](https://github.com/spicyhoney/bike-demand-backend/actions/runs/47638485267) passed pytest. The captured image was published using Docker Desktop and pulled back from Docker Hub.
+The [tagged GitHub Actions run](https://github.com/spicyhoney/bike-demand-backend/actions/runs/47638485267) passed pytest. The tagged GitHub Actions run published the captured image, which was then pulled back from Docker Hub.

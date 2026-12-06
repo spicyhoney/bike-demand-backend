@@ -1,4 +1,26 @@
 0.2.0: Pulling from spicyhoney/bike-demand
-Digest: sha256:64f7b5d370d0585aa69865668888b169cadbea749e8fe65a7840c6cc561058f7
-Status: Image is up to date for spicyhoney/bike-demand:0.2.0
+5ae53084150a: Pulling fs layer
+c794d99348d9: Pulling fs layer
+79386f671651: Pulling fs layer
+e3e428093f5e: Pulling fs layer
+30cf67d7101c: Pulling fs layer
+f57fa7f5d462: Pulling fs layer
+286d8c291daa: Pulling fs layer
+40748add9f4f: Pulling fs layer
+e3e428093f5e: Already exists
+30cf67d7101c: Already exists
+286d8c291daa: Already exists
+40748add9f4f: Already exists
+44136fa355b3: Already exists
+5ae53084150a: Download complete
+f57fa7f5d462: Download complete
+5ae53084150a: Pull complete
+f57fa7f5d462: Pull complete
+79386f671651: Download complete
+79386f671651: Pull complete
+edf11cae3b87: Download complete
+c794d99348d9: Download complete
+c794d99348d9: Pull complete
+Digest: sha256:26d090362dffacdcf98d219f7eee496600245d61a5a56f89b016a643b904e8af
+Status: Downloaded newer image for spicyhoney/bike-demand:0.2.0
 docker.io/spicyhoney/bike-demand:0.2.0
